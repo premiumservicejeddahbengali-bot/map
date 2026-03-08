@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Iftar Map - Ramadan 2026</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f8f9fa;
+        }
+        header { 
+            background-color: #198754; 
+            color: white; 
+            padding: 15px; 
+            text-align: center; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+            z-index: 1000;
+            position: relative;
+        }
+        h1 { margin: 0; font-size: 1.5rem; }
+        p { margin: 5px 0 0; font-size: 0.9rem; color: #e8f5e9; }
+        
+        /* Map er height ektu bariye diyechi jate mobile e valo dekha jay */
+        #map { height: calc(100vh - 110px); width: 100%; z-index: 1;}
+        
+        .footer { 
+            background-color: #212529; 
+            color: white; 
+            text-align: center; 
+            padding: 10px; 
+            font-size: 14px;
+            position: absolute; 
+            bottom: 0; 
+            width: 100%; 
+            z-index: 1000;
+        }
+        .popup-title { color: #198754; font-size: 16px; margin-bottom: 5px;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌙 Free Iftar Map</h1>
+        <p>Apnar kachakachi free iftar er jayga khuje nin</p>
+    </header>
+
+    <div id="map"></div>
+
+    <div class="footer">
+        Ramadan Kareem | Sobar jonno Iftar
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Map ta prothome Dhaka r location e set kora ache (Zoom level 13)
+        var map = L.map('map').setView([23.8103, 90.4125], 13);
+
+        // Map er design (OpenStreetMap theke neya)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        // *** EKHANE APNI NOTUN LOCATION ADD KORTE PARBEN ***
+        // Eta ekta list. Nicher niyom onujayi apni joto iccha jaygar nam add korte parben.
+        var iftarLocations = [
+            {
+                name: "Baitul Mukarram National Mosque",
+                lat: 23.7282,
+                lng: 90.4132,
+                details: "Ekhane protidin bishal ayojone free iftar deya hoy."
+            },
+            {
+                name: "Shahbagh Mor",
+                lat: 23.7431,
+                lng: 90.3953,
+                details: "Kichu shecchashebi ekhane rastay iftar bitoron koren."
+            },
+            {
+                name: "Chawkbazar Shahi Mosque",
+                lat: 23.7158,
+                lng: 90.3955,
+                details: "Oitijjho-bahi Chawkbazar elakay free iftar er be-bostha."
+            }
+        ];
+
+        // Ei code ta list theke ekti ekti kore data niye map e marker (pin) bosiye dibe
+        iftarLocations.forEach(function(loc) {
+            var marker = L.marker([loc.lat, loc.lng]).addTo(map);
+            
+            // Marker e click korle ki dekhabe seta ekhane set kora
+            var popupContent = "<h3 class='popup-title'>" + loc.name + "</h3><p>" + loc.details + "</p>";
+            marker.bindPopup(popupContent);
+        });
+    </script>
+</body>
+</html>
